@@ -1,0 +1,47 @@
+<!-- 레벨 표시용 HTML과 스타일 추가 -->
+<style>
+  .level-track {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .level-badge {
+    padding: 8px 12px;
+    border: 2px solid #ccc;
+    border-radius: 16px;
+    background: white;
+    font-size: 14px;
+  }
+  .level-badge.active {
+    background: #ffe5ec;
+    border-color: #ff66a3;
+    font-weight: bold;
+  }
+</style>
+<div class="level-track" id="level-track"></div>
+
+<script>
+  // 레벨 시각화 함수 추가
+  function updateLevelTrack() {
+    const track = document.getElementById("level-track");
+    track.innerHTML = "";
+    const current = levels.reduce((acc, lvl) => points >= lvl.min ? lvl : acc, levels[0]);
+    levels.forEach((lvl) => {
+      const badge = document.createElement("div");
+      badge.className = "level-badge";
+      if (lvl.name === current.name) badge.classList.add("active");
+      badge.textContent = `${lvl.emoji} ${lvl.name}`;
+      track.appendChild(badge);
+    });
+  }
+
+  // 기존 updateProgress 함수에 호출 추가
+  function updateProgress() {
+    pointsEl.textContent = points;
+    const level = levels.reduce((acc, lvl) => points >= lvl.min ? lvl : acc, levels[0]);
+    levelEl.textContent = `${level.emoji} ${level.name}`;
+    updateLevelTrack();
+  }
+</script>
